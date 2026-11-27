@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, X, Send, Sparkles, User, RefreshCw, ChevronRight, Award, BookOpen, Shield, GraduationCap, Phone, Sparkle } from 'lucide-react';
 import { professorData } from '../data/professorData';
 import { generateAIResponse } from '../data/aiKnowledgeEngine';
+import { apiUrl } from '../config/api';
 
 interface ResearchAIProps {
   isOpen: boolean;
@@ -75,7 +76,7 @@ export const ResearchAI: React.FC<ResearchAIProps> = ({ isOpen, onClose }) => {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/ai/chat', {
+      const res = await fetch(apiUrl('/api/ai/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: q })

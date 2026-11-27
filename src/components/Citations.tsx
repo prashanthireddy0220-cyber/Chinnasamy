@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { initialCitationsData } from '../data/initialCitationsData';
 import { CitationData, CitationPublication, YearWiseCitation } from '../types/citations';
+import { apiUrl } from '../config/api';
 import facePhoto from '../assets/chinnasamy_face.jpg';
 
 export const Citations: React.FC = () => {
@@ -46,7 +47,7 @@ export const Citations: React.FC = () => {
     let isMounted = true;
     const fetchLiveCitations = async () => {
       try {
-        const res = await fetch('/api/citations');
+        const res = await fetch(apiUrl('/api/citations'));
         if (res.ok) {
           const json = await res.json();
           if (json.success && isMounted) {
@@ -82,7 +83,7 @@ export const Citations: React.FC = () => {
     setSyncMessage(null);
 
     try {
-      const res = await fetch('/api/citations/sync', { method: 'POST' });
+      const res = await fetch(apiUrl('/api/citations/sync'), { method: 'POST' });
       if (res.ok) {
         const json = await res.json();
         if (json.data) {

@@ -1,8 +1,8 @@
+import 'dotenv/config';
 import express, { Request, Response } from 'express';
-import cors from 'cors';
+import cors, { CorsOptions } from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
-import dotenv from 'dotenv';
 import { professorData } from '../src/data/professorData.js';
 import { generateAIResponse } from '../src/data/aiKnowledgeEngine.js';
 import {
@@ -11,14 +11,68 @@ import {
   startAutoSyncSchedule
 } from './citationSyncService.js';
 
-dotenv.config();
-
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
+
+// Trust Render / reverse-proxy headers so express-rate-limit identifies client IPs accurately
+app.set('trust proxy', 1);
+
+const normalizeOrigin = (value: string): string => value.trim().replace(/\/+$/, '');
+
+const configuredOrigins = new Set<string>(
+  [
+    process.env.CLIENT_URL || '',
+    ...(process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(',') : [])
+  ]
+    .map(normalizeOrigin)
+    .filter(Boolean)
+);
+
+const defaultAllowedOrigins = new Set<string>([
+  'http://localhost:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:4173',
+  'https://chinnasamy-b22f5.web.app',
+  'https://chinnasamy-b22f5.firebaseapp.com',
+  'https://dr-chinnasamy-portfolio.web.app',
+  'https://dr-chinnasamy-portfolio.firebaseapp.com'
+]);
+
+const isAllowedOrigin = (origin?: string): boolean => {
+  if (!origin) return true; // Allow non-browser / health check requests
+  if (configuredOrigins.has('*')) return true;
+
+  const normalized = normalizeOrigin(origin);
+  if (configuredOrigins.has(normalized) || defaultAllowedOrigins.has(normalized)) {
+    return true;
+  }
+
+  // Allow Vercel production and preview deployments
+  if (/^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(normalized)) {
+    return true;
+  }
+
+  return false;
+};
+
+const corsOptions: CorsOptions = {
+  origin: (origin, callback) => {
+    if (isAllowedOrigin(origin)) {
+      callback(null, true);
+    } else {
+      callback(null, false);
+    }
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+};
 
 // Security & Middleware
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: '*' }));
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json());
 
 // Rate Limiter
@@ -30,14 +84,34 @@ const apiLimiter = rateLimit({
 
 app.use('/api/', apiLimiter);
 
+// Health Check Endpoint (used by Render)
+app.get('/api/health', (_req: Request, res: Response) => {
+  return res.status(200).json({
+    success: true,
+    status: 'ok',
+    service: 'dr-chinnasamy-portfolio-api',
+    timestamp: new Date().toISOString()
+  });
+});
+
 // Root Status & Health Check
 app.get('/', (_req: Request, res: Response) => {
+  const rawClientUrl = normalizeOrigin(process.env.CLIENT_URL || 'http://localhost:5173');
+  const safeClientUrl = /^https?:\/\//i.test(rawClientUrl) ? rawClientUrl : 'http://localhost:5173';
+  const escapedClientUrl = safeClientUrl.replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch] || ch));
+
   res.send(`
-    <div style="font-family: system-ui, sans-serif; padding: 3rem; text-align: center; background: #050811; color: #e2e8f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-center;">
+    <div style="font-family: system-ui, sans-serif; padding: 3rem; text-align: center; background: #050811; color: #e2e8f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
       <h1 style="color: #00f0ff; margin-bottom: 0.5rem;">⚡ Dr. P. Chinnasamy Portfolio API</h1>
-      <p style="color: #94a3b8; max-w: 600px; line-height: 1.6;">The backend API server is online and operational on port 5000.</p>
+      <p style="color: #94a3b8; max-width: 600px; line-height: 1.6;">The backend API server is online and operational on port ${PORT}.</p>
       <div style="margin-top: 1.5rem;">
-        <a href="http://localhost:5173/" style="display: inline-block; padding: 0.75rem 1.5rem; background: linear-gradient(to right, #00f0ff, #3b82f6); color: #000; font-weight: bold; text-decoration: none; border-radius: 0.75rem;">Open Web Application (http://localhost:5173) &rarr;</a>
+        <a href="${escapedClientUrl}" style="display: inline-block; padding: 0.75rem 1.5rem; background: linear-gradient(to right, #00f0ff, #3b82f6); color: #000; font-weight: bold; text-decoration: none; border-radius: 0.75rem;">Open Web Application (${escapedClientUrl}) &rarr;</a>
       </div>
     </div>
   `);

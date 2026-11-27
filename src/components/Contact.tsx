@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, Linkedin, Send, CheckCircle2, AlertCircle, Sparkles, MessageSquare } from 'lucide-react';
 import { professorData } from '../data/professorData';
+import { apiUrl } from '../config/api';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -34,7 +35,7 @@ export const Contact: React.FC = () => {
     setErrorMsg('');
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
