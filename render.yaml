@@ -9,6 +9,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PORT
+        value: '5000'
       - key: CLIENT_URL
         sync: false
       - key: CORS_ORIGINS
@@ -18,4 +20,12 @@ services:
       - key: MONGODB_DB_NAME
         value: portfolio
       - key: AI_API_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        value: p9cjvkwt
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: MIGRATION_TOKEN
         sync: false

@@ -10,29 +10,57 @@ import {
   syncCitationData,
   startAutoSyncSchedule
 } from './citationSyncService.js';
+import { runCloudinaryMigration } from './cloudinaryMigrationService.js';
 
 const app = express();
-const PORT = Number(process.env.PORT) || 5000;
+const NODE_ENV = (process.env.NODE_ENV || 'development').trim();
+const isProduction = NODE_ENV.toLowerCase() === 'production';
+const HOST = '0.0.0.0';
+const parsedPort = Number(process.env.PORT);
+const PORT = Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort <= 65535 ? parsedPort : 5000;
 
-// Trust Render / reverse-proxy headers so express-rate-limit identifies client IPs accurately
-app.set('trust proxy', 1);
+app.set('env', NODE_ENV);
+// Trust Render / reverse-proxy headers in production so express-rate-limit identifies client IPs accurately
+app.set('trust proxy', isProduction ? 1 : false);
 
-const normalizeOrigin = (value: string): string => value.trim().replace(/\/+$/, '');
+const normalizeOrigin = (value: string): string => {
+  const trimmed = value.trim().replace(/\/+$/, '');
+  if (!trimmed || trimmed === '*') return trimmed;
+  try {
+    return new URL(trimmed).origin;
+  } catch {
+    return trimmed;
+  }
+};
+
+const escapeHtml = (value: string): string =>
+  value.replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch] || ch));
 
 const configuredOrigins = new Set<string>(
   [
-    process.env.CLIENT_URL || '',
+    ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : []),
     ...(process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(',') : [])
   ]
     .map(normalizeOrigin)
     .filter(Boolean)
 );
 
-const defaultAllowedOrigins = new Set<string>([
+const devAllowedOrigins = new Set<string>([
   'http://localhost:5173',
+  'https://localhost:5173',
   'http://localhost:4173',
+  'https://localhost:4173',
   'http://127.0.0.1:5173',
-  'http://127.0.0.1:4173',
+  'http://127.0.0.1:4173'
+]);
+
+const hostingAllowedOrigins = new Set<string>([
   'https://chinnasamy-b22f5.web.app',
   'https://chinnasamy-b22f5.firebaseapp.com',
   'https://dr-chinnasamy-portfolio.web.app',
@@ -44,7 +72,11 @@ const isAllowedOrigin = (origin?: string): boolean => {
   if (configuredOrigins.has('*')) return true;
 
   const normalized = normalizeOrigin(origin);
-  if (configuredOrigins.has(normalized) || defaultAllowedOrigins.has(normalized)) {
+  if (configuredOrigins.has(normalized) || hostingAllowedOrigins.has(normalized)) {
+    return true;
+  }
+
+  if (!isProduction && devAllowedOrigins.has(normalized)) {
     return true;
   }
 
@@ -70,10 +102,21 @@ const corsOptions: CorsOptions = {
 };
 
 // Security & Middleware
-app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
+app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(express.json());
+
+// Health Check Endpoint (used by Render; registered before rate limiter so health probes are never throttled)
+app.get('/api/health', (_req: Request, res: Response) => {
+  return res.status(200).json({
+    success: true,
+    status: 'ok',
+    environment: NODE_ENV,
+    service: 'dr-chinnasamy-portfolio-api',
+    timestamp: new Date().toISOString()
+  });
+});
 
 // Rate Limiter
 const apiLimiter = rateLimit({
@@ -84,35 +127,26 @@ const apiLimiter = rateLimit({
 
 app.use('/api/', apiLimiter);
 
-// Health Check Endpoint (used by Render)
-app.get('/api/health', (_req: Request, res: Response) => {
-  return res.status(200).json({
-    success: true,
-    status: 'ok',
-    service: 'dr-chinnasamy-portfolio-api',
-    timestamp: new Date().toISOString()
-  });
-});
-
 // Root Status & Health Check
 app.get('/', (_req: Request, res: Response) => {
-  const rawClientUrl = normalizeOrigin(process.env.CLIENT_URL || 'http://localhost:5173');
-  const safeClientUrl = /^https?:\/\//i.test(rawClientUrl) ? rawClientUrl : 'http://localhost:5173';
-  const escapedClientUrl = safeClientUrl.replace(/[&<>"']/g, ch => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[ch] || ch));
+  const firstClientUrl = process.env.CLIENT_URL
+    ? normalizeOrigin(process.env.CLIENT_URL.split(',')[0] || '')
+    : '';
+  const safeClientUrl = /^https?:\/\//i.test(firstClientUrl) ? firstClientUrl : '';
+  const escapedClientUrl = escapeHtml(safeClientUrl);
+  const escapedNodeEnv = escapeHtml(NODE_ENV);
+
+  const actionLink = escapedClientUrl
+    ? `<div style="margin-top: 1.5rem;">
+        <a href="${escapedClientUrl}" style="display: inline-block; padding: 0.75rem 1.5rem; background: linear-gradient(to right, #00f0ff, #3b82f6); color: #000; font-weight: bold; text-decoration: none; border-radius: 0.75rem;">Open Web Application (${escapedClientUrl}) &rarr;</a>
+      </div>`
+    : '';
 
   res.send(`
     <div style="font-family: system-ui, sans-serif; padding: 3rem; text-align: center; background: #050811; color: #e2e8f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
       <h1 style="color: #00f0ff; margin-bottom: 0.5rem;">⚡ Dr. P. Chinnasamy Portfolio API</h1>
-      <p style="color: #94a3b8; max-width: 600px; line-height: 1.6;">The backend API server is online and operational on port ${PORT}.</p>
-      <div style="margin-top: 1.5rem;">
-        <a href="${escapedClientUrl}" style="display: inline-block; padding: 0.75rem 1.5rem; background: linear-gradient(to right, #00f0ff, #3b82f6); color: #000; font-weight: bold; text-decoration: none; border-radius: 0.75rem;">Open Web Application (${escapedClientUrl}) &rarr;</a>
-      </div>
+      <p style="color: #94a3b8; max-width: 600px; line-height: 1.6;">The backend API server is online in <strong>${escapedNodeEnv}</strong> mode on ${HOST}:${PORT}.</p>
+      ${actionLink}
     </div>
   `);
 });
@@ -267,8 +301,51 @@ app.post('/api/citations/sync', async (_req: Request, res: Response) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`⚡ [Server] Dr. Chinnasamy Portfolio API running on port ${PORT}`);
+// Temporary Authenticated Cloudinary Migration Endpoint
+// Requires x-migration-token header or ?token= query parameter matching process.env.MIGRATION_TOKEN
+const handleCloudinaryMigration = async (req: Request, res: Response) => {
+  const configuredToken = (process.env.MIGRATION_TOKEN || '').trim();
+  const providedToken = (
+    (req.headers['x-migration-token'] as string) ||
+    (req.query.token as string) ||
+    (req.body && req.body.token) ||
+    ''
+  ).trim();
+
+  if (!configuredToken || providedToken !== configuredToken) {
+    return res.status(401).json({
+      success: false,
+      error: 'Unauthorized: Invalid or missing migration token. Configure MIGRATION_TOKEN in Render environment.'
+    });
+  }
+
+  try {
+    const summary = await runCloudinaryMigration();
+    return res.status(summary.success ? 200 : 207).json(summary);
+  } catch (err: any) {
+    return res.status(500).json({
+      success: false,
+      error: err?.message || 'Cloudinary migration failed.'
+    });
+  }
+};
+
+app.post('/api/admin/migrate-cloudinary', handleCloudinaryMigration);
+app.get('/api/admin/migrate-cloudinary', handleCloudinaryMigration);
+
+// Global error handler (avoids exposing internal details in production)
+app.use((err: Error, _req: Request, res: Response, _next: express.NextFunction) => {
+  if (!isProduction) {
+    console.error('[Server Error]', err);
+  }
+  return res.status(500).json({
+    success: false,
+    error: isProduction ? 'Internal server error.' : err.message || 'Internal server error.'
+  });
+});
+
+app.listen(PORT, HOST, () => {
+  console.log(`⚡ [Server] Dr. Chinnasamy Portfolio API running on http://${HOST}:${PORT} (${NODE_ENV})`);
   // Start automated daily citation synchronization schedule
   startAutoSyncSchedule();
 });
