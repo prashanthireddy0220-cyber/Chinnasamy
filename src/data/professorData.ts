@@ -2287,7 +2287,8 @@ export const professorData: ProfessorProfile = {
       organization: "Universiti Tunku Abdul Rahman (UTAR), Malaysia",
       year: "2024–2026",
       badge: "International Fellowship",
-      description: "UTAR International Collaborative Partner driving joint research initiatives in AI and cloud security."
+      description: "UTAR International Collaborative Partner driving joint research initiatives in AI and cloud security.",
+      image: "/assets/utar_senior_research_associate_certificate.jpg"
     },
     {
       id: "award-4",

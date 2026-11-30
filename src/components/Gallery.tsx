@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Image as ImageIcon,
   Award,
-  CreditCard,
   GraduationCap,
   Sparkles,
   Eye,
@@ -39,7 +38,7 @@ export interface GalleryItem {
   id: string;
   title: string;
   organization: string;
-  category: 'awards' | 'memberships' | 'academic';
+  category: 'awards' | 'academic';
   categoryLabel: string;
   year: string;
   badge: string;
@@ -213,57 +212,12 @@ const GALLERY_ITEMS: GalleryItem[] = [
       'Presided over author defense and technical Q&A evaluation panel'
     ],
     isDocument: false
-  },
-
-  // 8. IEEE SENIOR MEMBER CARD
-  {
-    id: 'ieee-senior-membership-card',
-    title: 'IEEE Senior Member Official Credential Card',
-    organization: 'Institute of Electrical and Electronics Engineers (IEEE)',
-    category: 'memberships',
-    categoryLabel: 'Society Credentials',
-    year: 'Valid through 2027',
-    badge: 'IEEE Senior Member #94203253',
-    badgeColor: 'blue',
-    image: '/assets/ieee_senior_membership_card.png',
-    credentialId: 'Member # 94203253',
-    description: 'Official IEEE Senior Member credential card (Podhigai Subsection, Region 10). Elevation to Senior Member grade recognizes significant performance and leadership across engineering, computing, and technology fields.',
-    details: [
-      'Elevated Grade: IEEE Senior Member (SMIEEE)',
-      'IEEE Membership ID: 94203253 • Podhigai Subsection',
-      'Valued IEEE Member for 4 years • Valid through 31 Dec 2027',
-      'Signed by Jill I. Gostin, 2027 IEEE President & CEO',
-      'IEEE Region 10 (Asia-Pacific) & Global Technical Societies'
-    ],
-    isDocument: true
-  },
-
-  // 9. CSI LIFE MEMBER CARD
-  {
-    id: 'csi-life-member-card',
-    title: 'Computer Society of India Life Membership Card',
-    organization: 'Computer Society of India (CSI)',
-    category: 'memberships',
-    categoryLabel: 'Society Credentials',
-    year: 'Life Member',
-    badge: 'CSI Life ID #702224018',
-    badgeColor: 'emerald',
-    image: '/assets/csi_membership_card.png',
-    credentialId: 'CSI ID: 702224018',
-    description: 'Official Life Membership card verifying lifetime affiliation with the Computer Society of India. Actively advancing nationwide computing education, professional mentorship, and technical governance.',
-    details: [
-      'Official CSI Life Member ID: 702224018',
-      'Life Member • Computer Society of India',
-      'Active Contributor to National CSI Conventions'
-    ],
-    isDocument: true
   }
 ];
 
 const CATEGORY_TABS = [
   { id: 'all', label: 'All Items', icon: Sparkles },
   { id: 'awards', label: 'Awards & Honors', icon: Award },
-  { id: 'memberships', label: 'Society Credentials', icon: CreditCard },
   { id: 'academic', label: 'Academic & Leadership', icon: GraduationCap },
 ];
 
