@@ -2304,7 +2304,8 @@ export const professorData: ProfessorProfile = {
       organization: "MSME / AICTE",
       year: "2022",
       badge: "National Evaluator",
-      description: "Evaluated high-impact technology solutions and national prototypes presented by engineering teams across India."
+      description: "Evaluated high-impact technology solutions and national prototypes presented by engineering teams across India.",
+      image: "/assets/smart_india_hackathon_sih_photo.jpg"
     }
   ],
 

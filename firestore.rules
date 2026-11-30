@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Deny all direct client read/write access to visitor counters and logs.
+    // All reads and atomic visitor increments happen exclusively on the server backend
+    // using authenticated Firebase Admin SDK credentials.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

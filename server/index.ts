@@ -13,6 +13,7 @@ import {
 } from './citationSyncService.js';
 import { runCloudinaryMigration, sanitizeErrorMessage } from './cloudinaryMigrationService.js';
 import { extractClientIp, processContactSubmission } from './contactService.js';
+import { handleVisitorRequest } from './visitorService.js';
 
 const app = express();
 const NODE_ENV = (process.env.NODE_ENV || 'development').trim();
@@ -174,6 +175,36 @@ app.post('/api/contact', async (req: Request, res: Response) => {
     });
   }
 });
+
+// Visitor Counter API (GET reads current count; POST registers unique visitor atomically)
+const handleVisitorsRoute = async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  try {
+    const result = await handleVisitorRequest({
+      method: req.method,
+      headers: req.headers,
+      remoteAddress: req.socket?.remoteAddress || req.ip,
+      body: req.body
+    });
+
+    if (result.retryAfterSeconds) {
+      res.setHeader('Retry-After', String(result.retryAfterSeconds));
+    }
+    if (result.setCookieHeader) {
+      res.setHeader('Set-Cookie', result.setCookieHeader);
+    }
+
+    return res.status(result.statusCode).json(result.body);
+  } catch {
+    return res.status(500).json({
+      success: false,
+      error: 'Failed to process visitor counter request.'
+    });
+  }
+};
+
+app.get('/api/visitors', handleVisitorsRoute);
+app.post('/api/visitors', handleVisitorsRoute);
 
 // Publications API
 app.get('/api/publications', (req: Request, res: Response) => {
