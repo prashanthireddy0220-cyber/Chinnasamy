@@ -15,12 +15,13 @@ const NAV_LINKS = [
   { name: 'Research', href: '#research' },
   { name: 'Journey', href: '#journey' },
   { name: 'Impact', href: '#impact' },
+  { name: 'Supervision', href: '#supervision' },
   { name: 'Publications', href: '#publications' },
   { name: 'Citations', href: '#citations' },
   { name: 'Patents', href: '#patents' },
-  { name: 'Supervision', href: '#supervision' },
   { name: 'Awards', href: '#awards' },
   { name: 'Gallery', href: '#gallery' },
+  { name: 'Professional Memberships', href: '#memberships' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -104,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAI }) => {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                className={`px-2 2xl:px-2.5 py-1.5 rounded-xl font-sans text-[11px] 2xl:text-xs transition-all duration-200 ${
+                className={`px-1 2xl:px-1.5 py-1.5 rounded-xl font-sans text-[10px] 2xl:text-[11px] transition-all duration-200 whitespace-nowrap ${
                   isActive
                     ? 'text-[#20D5F2] bg-[#20D5F2]/10 border border-[#20D5F2]/40 shadow-[0_0_12px_rgba(32,213,242,0.15)] font-semibold'
                     : 'text-slate-700 dark:text-[#91A0BA] hover:text-[#20D5F2] dark:hover:text-[#20D5F2] hover:bg-slate-100 dark:hover:bg-[#0D1425]'

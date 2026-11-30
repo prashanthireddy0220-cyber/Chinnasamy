@@ -457,5 +457,5 @@ Dr. P. Chinnasamy is an Associate Professor at Kalasalingam Academy of Research 
 • **Cybersecurity & Cryptography**: Attribute-based encryption (CP-ABE), cloud access control, and zero-day intrusion detection.
 • **Scholarly Output**: 150+ publications and 17 patents (including granted Australian and Indian Design patents).
 
-You can explore detailed sections across this website (Research, Publications, Patents, Supervision, Awards), or reach out directly to Dr. Chinnasamy at **chinnasamyponnusamy@gmail.com** or **+91 9600281664**!`;
+You can explore detailed sections across this website (Home, About, Research, Journey, Impact, Supervision, Publications, Citations, Patents, Awards, Gallery, Professional Memberships, Contact), or reach out directly to Dr. Chinnasamy at **chinnasamyponnusamy@gmail.com** or **+91 9600281664**!`;
 };

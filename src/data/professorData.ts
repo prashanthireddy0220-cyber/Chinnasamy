@@ -2299,65 +2299,12 @@ export const professorData: ProfessorProfile = {
       image: "/assets/csi_innovative_research_award_2024.jpg"
     },
     {
-      id: "award-5",
-      title: "University Research Fellowship",
-      organization: "Kalasalingam Academy of Research and Education",
-      year: "2015–2018",
-      badge: "Research Fellowship",
-      description: "Prestigious doctoral research fellowship for doctoral studies in cloud security."
-    },
-    {
-      id: "award-toycathon-primary-evaluator",
-      title: "Primary Evaluator – Toycathon 2021",
-      organization: "Ministry of Education & AICTE (Govt. of India)",
-      year: "2021",
-      badge: "National Evaluator",
-      description: "Conferred certificate for exceptional contribution as a Primary Evaluator in 'Toycathon, 2021', jointly organized by Ministry of Education, Ministry of Women and Child Development, Ministry of Information and Broadcasting, Ministry of Commerce & Industry, Ministry of MSME, Ministry of Textiles, and AICTE.",
-      image: "/assets/toycathon_2021_primary_evaluator_certificate.jpg"
-    },
-    {
-      id: "award-toycathon-judge",
-      title: "Judge – Toycathon 2021",
-      organization: "Ministry of Education & AICTE (Govt. of India)",
-      year: "2021",
-      badge: "National Jury",
-      description: "Conferred certificate for exceptional contribution as a Judge in 'Toycathon, 2021', evaluating digital concepts, toys, games, and indigenous student hardware innovations under the Government of India initiative.",
-      image: "/assets/toycathon_2021_judge_certificate.jpg"
-    },
-    {
       id: "award-7",
       title: "Smart India Hackathon Primary Evaluator",
       organization: "MSME / AICTE",
       year: "2022",
       badge: "National Evaluator",
-      description: "Evaluated high-impact technology solutions presented by engineering teams across India."
-    },
-    {
-      id: "award-guest-honor-thiruthangal",
-      title: "Guest of Honor: National Conference",
-      organization: "Thiruthangal Nadar College, Chennai",
-      year: "Guest of Honor",
-      badge: "Guest of Honor",
-      description: "Presided as Guest of Honor at the National Conference, inaugurating the convention and sharing the presidential dais with collegiate leadership and distinguished guests.",
-      image: "/assets/guest_of_honor_thiruthangal_nadar_college.jpg"
-    },
-    {
-      id: "award-ieee-senior-member",
-      title: "Elevated to IEEE Senior Member (SMIEEE)",
-      organization: "Institute of Electrical and Electronics Engineers (IEEE)",
-      year: "2024–2027",
-      badge: "Senior Member Grade",
-      description: "Conferred the prestigious IEEE Senior Member grade (Member # 94203253, Podhigai Subsection), an honor held by only 10% of IEEE's 500,000+ members worldwide, recognizing significant contributions and research impact.",
-      image: "/assets/ieee_senior_membership_card.png"
-    },
-    {
-      id: "award-ieee-session-chair",
-      title: "IEEE International Conference Session Chair",
-      organization: "IEEE & Sri Shakthi Institute of Engineering & Technology (ICCCI)",
-      year: "Session Chair",
-      badge: "IEEE Session Chair",
-      description: "Chaired and evaluated peer-reviewed research tracks at the IEEE International Conference on Computer Communication and Informatics (ICCCI).",
-      image: "/assets/ieee_session_chair_iccci.jpg"
+      description: "Evaluated high-impact technology solutions and national prototypes presented by engineering teams across India."
     }
   ],
 
@@ -2509,27 +2456,7 @@ export const professorData: ProfessorProfile = {
       description: "Official Life Member of the Computer Society of India (CSI ID: 702224018). Fostering knowledge exchange, computing research advancement, and technology standards across India.",
       badge: "CSI Life Member",
       logo: "/assets/csi_logo.jpg",
-      cardImage: "/assets/csi_membership_card.png",
-      certificates: [
-        {
-          title: "CSI Cyber Security Innovator of the Year Award (2025)",
-          image: "/assets/csi_cyber_security_award_2025.png"
-        },
-        {
-          title: "CSI Hyderabad Chapter Innovative Research Award (2024)",
-          image: "/assets/csi_innovative_research_award_2024.jpg"
-        }
-      ]
-    },
-    {
-      id: "mem-3",
-      title: "Association for Computing Machinery (ACM)",
-      society: "Association for Computing Machinery",
-      abbreviation: "ACM",
-      role: "Professional Member",
-      description: "Professional member of ACM, the world's largest educational and scientific computing society driving innovation and computing ethics.",
-      badge: "ACM Member",
-      logo: "/assets/acm_logo.png"
+      cardImage: "/assets/csi_membership_card.png"
     }
   ]
 };

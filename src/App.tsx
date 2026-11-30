@@ -13,18 +13,13 @@ import { ResearchSupervision } from './components/ResearchSupervision';
 import { Publications } from './components/Publications';
 import { Citations } from './components/Citations';
 import { Patents } from './components/Patents';
-import { FundedResearch } from './components/FundedResearch';
 import { Awards } from './components/Awards';
 import { Gallery } from './components/Gallery';
-import { Leadership } from './components/Leadership';
-import { Certifications } from './components/Certifications';
-import { AcademicService } from './components/AcademicService';
 import { ProfessionalMembership } from './components/ProfessionalMembership';
-import { ResearchMap } from './components/ResearchMap';
-import { ResearchAI } from './components/ResearchAI';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { CVModal } from './components/CVModal';
+import { ResearchAI } from './components/ResearchAI';
 import { ThemeBackground } from './components/ThemeBackground';
 
 type AppStage = 'loading' | 'welcome' | 'connect' | 'portfolio';
@@ -74,58 +69,43 @@ export function App() {
           {/* Header Navbar */}
           <Navbar onOpenAI={() => setAiModalOpen(true)} />
 
-          {/* Hero Section */}
+          {/* 1. Home (Hero Section) */}
           <Hero onOpenCV={() => setCvModalOpen(true)} />
 
-          {/* About & Research Identity */}
+          {/* 2. About & Research Identity */}
           <About />
 
-          {/* Research Constellation Graph */}
+          {/* 3. Research Constellation Graph */}
           <ResearchConstellation />
 
-          {/* Academic & Professional Journey Timelines */}
+          {/* 4. Academic & Career Journey Timelines */}
           <AcademicTimeline />
 
-          {/* Research Impact & Global Recognition (Stanford Top 2% Infographic) */}
+          {/* 5. Impact (Research Impact & Global Recognition) */}
           <ResearchImpact />
 
-          {/* Research Supervision */}
+          {/* 6. Supervision */}
           <ResearchSupervision />
 
-          {/* Publications Command Center */}
+          {/* 7. Publications */}
           <Publications />
 
-          {/* Citations & Scholar Impact Dashboard */}
+          {/* 8. Citations */}
           <Citations />
 
-          {/* Patents & Innovations */}
+          {/* 9. Patents */}
           <Patents />
 
-          {/* Funded Research */}
-          <FundedResearch />
-
-          {/* Awards & Recognition */}
+          {/* 10. Awards */}
           <Awards />
 
-          {/* Gallery & Credential Archive */}
+          {/* 11. Gallery */}
           <Gallery />
 
-          {/* Academic Leadership */}
-          <Leadership />
-
-          {/* Certifications */}
-          <Certifications />
-
-          {/* Academic Service */}
-          <AcademicService />
-
-          {/* Professional Memberships */}
+          {/* 12. Professional Memberships */}
           <ProfessionalMembership />
 
-          {/* Research Ecosystem Map */}
-          <ResearchMap />
-
-          {/* Contact Section */}
+          {/* 13. Contact */}
           <Contact />
 
           {/* Footer */}

@@ -54,72 +54,8 @@ export interface GalleryItem {
   eventVenue?: string;
 }
 
-// 4 Photos belonging to the same Francis Xavier Engineering College Event
-const FXEC_WORKSHOP_PHOTOS: EventPhoto[] = [
-  {
-    url: '/assets/fxec_workshop_memento_presentation_2026.png',
-    title: 'Resource Person Felicitation & Memento Presentation',
-    caption: 'Dr. P. Chinnasamy receiving ceremonial memento plaque & honor on stage from Department of AI & DS leadership and dignitaries.',
-    time: 'Thursday, 12/02/2026 10:26 AM GMT+05:30',
-    location: 'APJ Auditorium, Francis Xavier Engineering College, Vannarpettai, Tirunelveli',
-    type: 'Honor & Felicitation'
-  },
-  {
-    url: '/assets/fxec_workshop_keynote_speech_2026.png',
-    title: 'Workshop Keynote Address on Research Paper Writing',
-    caption: 'Delivering keynote lecture on "Think – Write – Publish" to faculty members, research scholars, and students at APJ Auditorium.',
-    time: 'Thursday, 12/02/2026 11:11 AM GMT+05:30',
-    location: 'APJ Auditorium, Francis Xavier Engineering College, Tirunelveli',
-    type: 'Keynote Lecture'
-  },
-  {
-    url: '/assets/fxec_workshop_technical_session_2026.jpg',
-    title: 'Scholarly Publication & Methodology Technical Session',
-    caption: 'Conducting in-depth deliberation on "Doing Research and Performing an Experiment vs Writing a Good Research Paper".',
-    time: 'Thursday, 12/02/2026 11:11 AM GMT+05:30',
-    location: 'APJ Auditorium, Francis Xavier Engineering College, Tirunelveli',
-    type: 'Technical Deliberation'
-  },
-  {
-    url: '/assets/fxec_research_paper_workshop_poster_2026.jpg',
-    title: 'Official Workshop Poster: Think – Write – Publish',
-    caption: 'Official Event Poster & Brochure for the State-Level Research Paper Writing Workshop organized by Dept. of AI & DS.',
-    time: 'Thursday, February 12th, 2026 (9:00 AM – 4:00 PM)',
-    location: 'Francis Xavier Engineering College (Autonomous), Vannarpettai, Tirunelveli',
-    type: 'Official Event Brochure'
-  }
-];
-
 const GALLERY_ITEMS: GalleryItem[] = [
-  // 1. MASTER EVENT ALBUM (Contains all 4 photos together in the same event item)
-  {
-    id: 'fxec-research-workshop-2026-album',
-    title: 'Research Paper Writing Workshop: Think – Write – Publish',
-    organization: 'Francis Xavier Engineering College (Autonomous), Tirunelveli',
-    category: 'academic',
-    categoryLabel: 'Academic & Leadership',
-    year: 'Feb 12, 2026',
-    badge: 'Same Event • 4 Photos',
-    badgeColor: 'cyan',
-    image: '/assets/fxec_workshop_memento_presentation_2026.png',
-    images: FXEC_WORKSHOP_PHOTOS,
-    credentialId: 'FXEC Keynote Resource Person',
-    description: 'Invited as Chief Resource Person and Keynote Speaker for the state-level workshop on "Research Paper Writing: Think - Write - Publish" organized by the Department of Artificial Intelligence & Data Science (AI & DS) at Francis Xavier Engineering College (Autonomous), Tirunelveli. Conducted comprehensive technical sessions on experimental methodology, manuscript composition, Scopus/SCI indexing, and peer-review navigation for faculties and research scholars.',
-    details: [
-      'Chief Resource Person: Dr. P. Chinnasamy (Associate Professor - KARE, World Top 2% Scientist)',
-      'Host: Department of Artificial Intelligence & Data Science (AI & DS), FXEC',
-      'Venue: APJ Auditorium, Francis Xavier Engineering College, Vannarpettai, Tirunelveli, Tamil Nadu',
-      'Date & Time: Thursday, February 12, 2026 (9:00 AM – 4:00 PM)',
-      'Convenor: Dr. A. Jainul Fathima (HoD / AI&DS) • Coordinator: Mrs. S. Anitha (AP / AI&DS)',
-      'GPS Verified: Lat 8.732093, Long 77.723530 • Barani Nagar, Tirunelveli',
-      'Complete 4-Photo Collection: Felicitation Memento, Keynote Lecture, Technical Session, and Official Poster'
-    ],
-    isDocument: false,
-    eventSeries: 'fxec-workshop-2026',
-    eventVenue: 'APJ Auditorium, Francis Xavier Engineering College, Tirunelveli'
-  },
-
-  // 2. MEMENTO PRESENTATION PHOTO (Award & Felicitation)
+  // 1. MEMENTO PRESENTATION PHOTO (Award & Felicitation)
   {
     id: 'fxec-workshop-2026-memento',
     title: 'Keynote Resource Person Felicitation & Memento Presentation',
@@ -130,7 +66,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     badge: 'Memento & Honor',
     badgeColor: 'amber',
     image: '/assets/fxec_workshop_memento_presentation_2026.png',
-    images: FXEC_WORKSHOP_PHOTOS,
     credentialId: 'FXEC Event Memento #2026',
     description: 'Conferred ceremonial memento plaque and honored on dais by the Department of Artificial Intelligence and Data Science (AI & DS) leadership at Francis Xavier Engineering College for outstanding contribution as Keynote Speaker and Resource Person.',
     details: [
@@ -143,7 +78,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     eventSeries: 'fxec-workshop-2026'
   },
 
-  // 3. KEYNOTE ADDRESS STAGE PHOTO
+  // 2. KEYNOTE ADDRESS STAGE PHOTO
   {
     id: 'fxec-workshop-2026-keynote',
     title: 'Keynote Address on Research Paper Writing @ APJ Auditorium',
@@ -154,7 +89,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     badge: 'Keynote Address',
     badgeColor: 'blue',
     image: '/assets/fxec_workshop_keynote_speech_2026.png',
-    images: FXEC_WORKSHOP_PHOTOS,
     credentialId: 'FXEC Keynote Lecture',
     description: 'Delivering the keynote address on research conceptualization and scholarly publication to faculties, postgraduate scholars, and students at the APJ Auditorium, Francis Xavier Engineering College, Tirunelveli.',
     details: [
@@ -167,7 +101,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     eventSeries: 'fxec-workshop-2026'
   },
 
-  // 4. TECHNICAL SESSION PHOTO
+  // 3. TECHNICAL SESSION PHOTO
   {
     id: 'fxec-workshop-2026-session',
     title: 'Technical Session on Scholarly Publishing & Research Rigor',
@@ -178,7 +112,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     badge: 'Technical Deliberation',
     badgeColor: 'purple',
     image: '/assets/fxec_workshop_technical_session_2026.jpg',
-    images: FXEC_WORKSHOP_PHOTOS,
     credentialId: 'FXEC Technical Masterclass',
     description: 'Conducting in-depth technical masterclass on "Doing Research and Performing an Experiment vs Writing a Good Research Paper", breaking down IEEE/SCI peer-review mechanisms and scientific paper drafting.',
     details: [
@@ -191,7 +124,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     eventSeries: 'fxec-workshop-2026'
   },
 
-  // 5. OFFICIAL POSTER & BROCHURE
+  // 4. OFFICIAL POSTER & BROCHURE
   {
     id: 'fxec-workshop-2026-poster',
     title: 'Official Workshop Poster: Think – Write – Publish',
@@ -202,7 +135,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     badge: 'Official Brochure',
     badgeColor: 'emerald',
     image: '/assets/fxec_research_paper_workshop_poster_2026.jpg',
-    images: FXEC_WORKSHOP_PHOTOS,
     credentialId: 'FXEC AI&DS Workshop Poster',
     description: 'Official promotional poster and event brochure for the State-Level Research Paper Writing Workshop organized by the Department of Artificial Intelligence and Data Science at Francis Xavier Engineering College.',
     details: [
@@ -215,185 +147,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     eventSeries: 'fxec-workshop-2026'
   },
 
-  // EXISTING GALLERY ITEMS
-  {
-    id: 'csi-cyber-2025',
-    title: 'Cybersecurity Innovator of the Year Award',
-    organization: 'Computer Society of India (CSI Mumbai Chapter)',
-    category: 'awards',
-    categoryLabel: 'Awards & Honors',
-    year: '2025',
-    badge: 'National Cyber Award',
-    badgeColor: 'amber',
-    image: '/assets/csi_cyber_security_award_2025.png',
-    credentialId: 'CSI Cyber FIFC 2025',
-    description: 'Conferred at the CSI Cyber FIFC Conference & Cyber Security Awards 2025 in recognition of pioneering research in cryptographic algorithms, access control architectures, and cloud security frameworks.',
-    details: [
-      'Conferred at CSI Cyber FIFC Conference 2025',
-      'Recognized for Innovations in Cybersecurity',
-      'Evaluation by National Cyber Advisory Committee'
-    ],
-    isDocument: true
-  },
-  {
-    id: 'csi-innovative-2024',
-    title: 'Innovative Research Award',
-    organization: 'Computer Society of India (CSI Hyderabad Chapter)',
-    category: 'awards',
-    categoryLabel: 'Awards & Honors',
-    year: '2024',
-    badge: 'State Excellence Award',
-    badgeColor: 'amber',
-    image: '/assets/csi_innovative_research_award_2024.jpg',
-    credentialId: 'CSI Annual Excellence 2024',
-    description: 'Awarded at the Computer Society of India Annual Excellence Awards 2024 in Hyderabad for exemplary high-impact research publications, deep learning innovations, and patented technological contributions.',
-    details: [
-      'CSI Hyderabad Annual Excellence Ceremony',
-      'Exemplary Contributions to Computing Research',
-      'High-Impact Scopus/SCI Publications & Patents'
-    ],
-    isDocument: true
-  },
-  {
-    id: 'toycathon-2021-primary-evaluator',
-    title: 'Primary Evaluator Certificate – Toycathon 2021',
-    organization: 'Ministry of Education & AICTE (Govt. of India)',
-    category: 'awards',
-    categoryLabel: 'Awards & Honors',
-    year: '2021',
-    badge: 'Primary Evaluator',
-    badgeColor: 'amber',
-    image: '/assets/toycathon_2021_primary_evaluator_certificate.jpg',
-    credentialId: 'Toycathon 2021 Evaluator',
-    description: "Awarded certificate for exceptional contribution as a Primary Evaluator in 'Toycathon, 2021', an inter-ministerial initiative organized by 6 Union Ministries and AICTE to discover and promote indigenous toy and game innovations.",
-    details: [
-      'Issued by Ministry of Education & AICTE',
-      'Signed by AICTE Chairman Prof. Anil Sahasrabudhe & Dr. Abhay Jere',
-      'Assessed national student prototypes and indigenous concepts',
-      'Joint Initiative of 6 Union Ministries of India'
-    ],
-    isDocument: true
-  },
-  {
-    id: 'toycathon-2021-judge',
-    title: 'Judge Certificate – Toycathon 2021',
-    organization: 'Ministry of Education & AICTE (Govt. of India)',
-    category: 'awards',
-    categoryLabel: 'Awards & Honors',
-    year: '2021',
-    badge: 'National Judge',
-    badgeColor: 'amber',
-    image: '/assets/toycathon_2021_judge_certificate.jpg',
-    credentialId: 'Toycathon 2021 Judge',
-    description: "Awarded certificate for exceptional contribution as a Judge in 'Toycathon, 2021', evaluating innovative physical and digital toy prototypes, gaming concepts, and student designs.",
-    details: [
-      'Conferred by Ministry of Education & AICTE',
-      'Signed by AICTE Chairman Prof. Anil Sahasrabudhe & Dr. Mohit Gambhir',
-      'National Grand Finale & Prototype Evaluation Panel',
-      'Promoting Indian ethos and creative engineering solutions'
-    ],
-    isDocument: true
-  },
-  {
-    id: 'ieee-senior-membership-card',
-    title: 'IEEE Senior Member Official Credential Card',
-    organization: 'Institute of Electrical and Electronics Engineers (IEEE)',
-    category: 'memberships',
-    categoryLabel: 'Society Credentials',
-    year: 'Valid through 2027',
-    badge: 'IEEE Senior Member #94203253',
-    badgeColor: 'blue',
-    image: '/assets/ieee_senior_membership_card.png',
-    credentialId: 'Member # 94203253',
-    description: 'Official IEEE Senior Member credential card (Podhigai Subsection, Region 10). Elevation to Senior Member grade recognizes significant performance and leadership across engineering, computing, and technology fields.',
-    details: [
-      'Elevated Grade: IEEE Senior Member (SMIEEE)',
-      'IEEE Membership ID: 94203253 • Podhigai Subsection',
-      'Valued IEEE Member for 4 years • Valid through 31 Dec 2027',
-      'Signed by Jill I. Gostin, 2027 IEEE President & CEO',
-      'IEEE Region 10 (Asia-Pacific) & Global Technical Societies'
-    ],
-    isDocument: true
-  },
-  {
-    id: 'ieee-senior-member-document',
-    title: 'IEEE Senior Member Official Elevation Document',
-    organization: 'Institute of Electrical and Electronics Engineers (IEEE)',
-    category: 'memberships',
-    categoryLabel: 'Society Credentials',
-    year: '2024–2027',
-    badge: 'Official Document',
-    badgeColor: 'cyan',
-    image: '/assets/ieee_senior_membership_certificate.png',
-    credentialId: 'IEEE SM # 94203253',
-    description: 'Complete official IEEE Senior Membership document and digital wallet credential confirming active elevation and global membership across 500,000+ professionals worldwide.',
-    details: [
-      'Official IEEE Membership Renewal & Elevation Document',
-      'Part of global community of 500,000+ professionals',
-      'Contains verified digital QR wallet authentication',
-      'IEEE HQ: 3 Park Avenue, 17th Floor, New York, NY, USA'
-    ],
-    isDocument: true
-  },
-  {
-    id: 'csi-life-member-card',
-    title: 'Computer Society of India Life Membership Card',
-    organization: 'Computer Society of India (CSI)',
-    category: 'memberships',
-    categoryLabel: 'Society Credentials',
-    year: 'Life Member',
-    badge: 'CSI Life ID #702224018',
-    badgeColor: 'emerald',
-    image: '/assets/csi_membership_card.png',
-    credentialId: 'CSI ID: 702224018',
-    description: 'Official Life Membership card verifying lifetime affiliation with the Computer Society of India. Actively advancing nationwide computing education, professional mentorship, and technical governance.',
-    details: [
-      'Official CSI Life Member ID: 702224018',
-      'Life Member • Computer Society of India',
-      'Active Contributor to National CSI Conventions'
-    ],
-    isDocument: true
-  },
-  {
-    id: 'stanford-top-scientist',
-    title: 'Stanford–Elsevier World Top 2% Scientist',
-    organization: 'Stanford University & Elsevier BV',
-    category: 'awards',
-    categoryLabel: 'Awards & Honors',
-    year: '2025, 2026',
-    badge: 'World Top 2% Scientist',
-    badgeColor: 'amber',
-    image: '/assets/chinnasamy_avatar.jpg',
-    credentialId: 'Stanford AI Global Ranking',
-    description: 'Ranked in the prestigious Stanford University World Top 2% Scientists global list (2025 & 2026) in Artificial Intelligence and Image Processing based on career-long citation impact, standardized h-index, and co-authorship weight.',
-    details: [
-      'Field: Artificial Intelligence & Image Processing',
-      'Published by Stanford University & Elsevier',
-      '178+ Indexed Research Publications'
-    ],
-    isDocument: false
-  },
-  {
-    id: 'ieee-iccci-session-chair',
-    title: 'IEEE International Conference Session Chair',
-    organization: 'IEEE & Sri Shakthi Institute of Engineering & Technology (ICCCI)',
-    category: 'academic',
-    categoryLabel: 'Academic & Leadership',
-    year: 'Session Chair',
-    badge: 'IEEE Session Chair',
-    badgeColor: 'cyan',
-    image: '/assets/ieee_session_chair_iccci.jpg',
-    credentialId: 'IEEE ICCCI Technical Session Chair',
-    description: 'Served as Session Chair and Technical Evaluator at the IEEE International Conference on Computer Communication and Informatics (ICCCI), evaluating scholarly presentations, methodology rigor, and peer-reviewed contributions across AI, networking, and computing.',
-    details: [
-      'Technical Session Chair for peer-reviewed paper tracks',
-      'IEEE International Conference on Computer Communication and Informatics (ICCCI)',
-      'Technical Co-Sponsorship: IEEE Region 10',
-      'Evaluated cutting-edge research presentations in AI, Cloud, and Cybersecurity',
-      'Presided over author defense and technical Q&A evaluation panel'
-    ],
-    isDocument: false
-  },
+  // 5. GUEST OF HONOR DAIS PHOTO
   {
     id: 'guest-of-honor-thiruthangal-nadar',
     title: 'National Conference: Guest of Honor @ Thiruthangal Nadar College',
@@ -415,6 +169,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     ],
     isDocument: false
   },
+
+  // 6. NATIONAL SEMINAR KEYNOTE PHOTO
   {
     id: 'thiruthangal-nadar-seminar',
     title: 'National Seminar Keynote Speaker @ Thiruthangal Nadar College',
@@ -435,79 +191,70 @@ const GALLERY_ITEMS: GalleryItem[] = [
     ],
     isDocument: false
   },
+
+  // 7. IEEE SESSION CHAIR PHOTO
   {
-    id: 'kare-academic-leadership',
-    title: 'Academic Leadership & Department Direction',
-    organization: 'Kalasalingam Academy of Research and Education (KARE)',
+    id: 'ieee-iccci-session-chair',
+    title: 'IEEE International Conference Session Chair',
+    organization: 'IEEE & Sri Shakthi Institute of Engineering & Technology (ICCCI)',
     category: 'academic',
     categoryLabel: 'Academic & Leadership',
-    year: '2022–Present',
-    badge: 'Associate Professor & HoD (i/c)',
-    badgeColor: 'blue',
-    image: '/assets/chinnasamy_face.jpg',
-    credentialId: 'KARE Faculty Leadership',
-    description: 'Leading Department of Computer Science & Engineering academic administration, steering NAAC Criteria 3 accreditation, mentoring research scholars, and chairing evaluation committees.',
-    details: [
-      'Head of Department (In-charge) since 2022',
-      'Research Supervisor for Ph.D. Scholars',
-      'NAAC Criteria 3 Key Indicators Lead'
-    ],
-    isDocument: false
-  },
-  {
-    id: 'utar-senior-fellowship',
-    title: 'UTAR Senior Research Associate Fellowship',
-    organization: 'Universiti Tunku Abdul Rahman (UTAR), Malaysia',
-    category: 'academic',
-    categoryLabel: 'Academic & Leadership',
-    year: '2024–2026',
-    badge: 'International Fellowship',
-    badgeColor: 'purple',
-    image: '/assets/chinnasamy_avatar.jpg',
-    credentialId: 'UTAR Malaysia Fellow',
-    description: 'Senior Research Associate & International Collaborative Partner at UTAR Malaysia, conducting cross-border research on cloud security architectures, federated AI models, and zero-trust computing.',
-    details: [
-      'International Research Collaboration (2024–2026)',
-      'Joint Publications in High-Impact Journals',
-      'Zero-Trust Cloud & Medical AI Architectures'
-    ],
-    isDocument: false
-  },
-  {
-    id: 'aicte-blockchain-fdp',
-    title: 'AICTE Two-Week FDP on Blockchain Convener',
-    organization: 'AICTE & Kalasalingam Academy of Research and Education',
-    category: 'academic',
-    categoryLabel: 'Academic & Leadership',
-    year: 'Convener',
-    badge: 'AICTE National FDP',
+    year: 'Session Chair',
+    badge: 'IEEE Session Chair',
     badgeColor: 'cyan',
-    image: '/assets/csi_logo.jpg',
-    credentialId: 'AICTE FDP Convener',
-    description: 'Convener and coordinator for the two-week AICTE-sponsored Faculty Development Program on Blockchain Technology and Applications, training over 100+ academic faculties and doctoral researchers nationwide.',
+    image: '/assets/ieee_session_chair_iccci.jpg',
+    credentialId: 'IEEE ICCCI Technical Session Chair',
+    description: 'Served as Session Chair and Technical Evaluator at the IEEE International Conference on Computer Communication and Informatics (ICCCI), evaluating scholarly presentations, methodology rigor, and peer-reviewed contributions across AI, networking, and computing.',
     details: [
-      'Sponsored by AICTE, Government of India',
-      'National Faculty Capacity Building Initiative',
-      'Blockchain, Cryptography & Smart Contract Security'
+      'Technical Session Chair for peer-reviewed paper tracks',
+      'IEEE International Conference on Computer Communication and Informatics (ICCCI)',
+      'Technical Co-Sponsorship: IEEE Region 10',
+      'Evaluated cutting-edge research presentations in AI, Cloud, and Cybersecurity',
+      'Presided over author defense and technical Q&A evaluation panel'
     ],
     isDocument: false
   },
+
+  // 8. IEEE SENIOR MEMBER CARD
   {
-    id: 'toycathon-sih-jury',
-    title: 'National Evaluator: Toycathon & Smart India Hackathon',
-    organization: 'Ministry of Education Innovation Cell (MIC) & AICTE',
-    category: 'academic',
-    categoryLabel: 'Academic & Leadership',
-    year: '2021–2022',
-    badge: 'National Jury Member',
-    badgeColor: 'emerald',
-    image: '/assets/toycathon_2021_primary_evaluator_certificate.jpg',
-    credentialId: 'MIC/AICTE Jury',
-    description: 'Selected as Primary Evaluator and National Jury Member evaluating cutting-edge innovations, hardware prototypes, and digital solutions by student engineering teams across India.',
+    id: 'ieee-senior-membership-card',
+    title: 'IEEE Senior Member Official Credential Card',
+    organization: 'Institute of Electrical and Electronics Engineers (IEEE)',
+    category: 'memberships',
+    categoryLabel: 'Society Credentials',
+    year: 'Valid through 2027',
+    badge: 'IEEE Senior Member #94203253',
+    badgeColor: 'blue',
+    image: '/assets/ieee_senior_membership_card.png',
+    credentialId: 'Member # 94203253',
+    description: 'Official IEEE Senior Member credential card (Podhigai Subsection, Region 10). Elevation to Senior Member grade recognizes significant performance and leadership across engineering, computing, and technology fields.',
     details: [
-      'Primary Evaluator for Smart India Hackathon 2022',
-      'Toycathon National Evaluator & Reviewer',
-      'Evaluated 50+ Prototype Submissions'
+      'Elevated Grade: IEEE Senior Member (SMIEEE)',
+      'IEEE Membership ID: 94203253 • Podhigai Subsection',
+      'Valued IEEE Member for 4 years • Valid through 31 Dec 2027',
+      'Signed by Jill I. Gostin, 2027 IEEE President & CEO',
+      'IEEE Region 10 (Asia-Pacific) & Global Technical Societies'
+    ],
+    isDocument: true
+  },
+
+  // 9. CSI LIFE MEMBER CARD
+  {
+    id: 'csi-life-member-card',
+    title: 'Computer Society of India Life Membership Card',
+    organization: 'Computer Society of India (CSI)',
+    category: 'memberships',
+    categoryLabel: 'Society Credentials',
+    year: 'Life Member',
+    badge: 'CSI Life ID #702224018',
+    badgeColor: 'emerald',
+    image: '/assets/csi_membership_card.png',
+    credentialId: 'CSI ID: 702224018',
+    description: 'Official Life Membership card verifying lifetime affiliation with the Computer Society of India. Actively advancing nationwide computing education, professional mentorship, and technical governance.',
+    details: [
+      'Official CSI Life Member ID: 702224018',
+      'Life Member • Computer Society of India',
+      'Active Contributor to National CSI Conventions'
     ],
     isDocument: true
   }

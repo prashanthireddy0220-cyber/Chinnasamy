@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, Linkedin, Send, CheckCircle2, AlertCircle, Sparkles, MessageSquare } from 'lucide-react';
 import { professorData } from '../data/professorData';
-import { apiUrl } from '../config/api';
+import { API_BASE_URL, apiUrl } from '../config/api';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -13,45 +13,75 @@ export const Contact: React.FC = () => {
   });
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const isSubmittingRef = useRef(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { name, email, subject, message } = formData;
+    if (isSubmittingRef.current) return;
 
-    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+    const { name, email, subject, message } = formData;
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
       setStatus('error');
       setErrorMsg('All fields (Name, Email, Subject, Message) are required.');
       return;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!emailRegex.test(trimmedEmail)) {
       setStatus('error');
       setErrorMsg('Please enter a valid email address.');
       return;
     }
 
+    isSubmittingRef.current = true;
     setStatus('submitting');
     setErrorMsg('');
 
+    const payload = JSON.stringify({
+      name: trimmedName,
+      email: trimmedEmail,
+      subject: trimmedSubject,
+      message: trimmedMessage
+    });
+
     try {
-      const res = await fetch(apiUrl('/api/contact'), {
+      let res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: payload
       });
 
-      if (res.ok) {
+      if (res.status === 404 && API_BASE_URL) {
+        res = await fetch(apiUrl('/api/contact'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload
+        });
+      }
+
+      const data = await res.json().catch(() => null);
+
+      if (res.ok && data?.success) {
         setStatus('success');
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
-        const data = await res.json();
-        throw new Error(data.error || 'Failed to send message.');
+        setStatus('error');
+        setErrorMsg(
+          data?.error || 'Unable to send your message right now. Please try again later.'
+        );
       }
     } catch {
-      // Fallback success feedback for client
-      setStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setStatus('error');
+      setErrorMsg(
+        'Network error while sending your message. Please check your connection and try again.'
+      );
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 

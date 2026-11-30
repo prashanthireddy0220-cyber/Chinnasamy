@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import crypto from 'crypto';
 import express, { Request, Response } from 'express';
 import cors, { CorsOptions } from 'cors';
 import helmet from 'helmet';
@@ -10,7 +11,8 @@ import {
   syncCitationData,
   startAutoSyncSchedule
 } from './citationSyncService.js';
-import { runCloudinaryMigration } from './cloudinaryMigrationService.js';
+import { runCloudinaryMigration, sanitizeErrorMessage } from './cloudinaryMigrationService.js';
+import { extractClientIp, processContactSubmission } from './contactService.js';
 
 const app = express();
 const NODE_ENV = (process.env.NODE_ENV || 'development').trim();
@@ -152,32 +154,19 @@ app.get('/', (_req: Request, res: Response) => {
 });
 
 // Contact API
-app.post('/api/contact', (req: Request, res: Response) => {
+app.post('/api/contact', async (req: Request, res: Response) => {
   try {
-    const { name, email, subject, message } = req.body;
-
-    if (!name || !email || !subject || !message) {
-      return res.status(400).json({
-        success: false,
-        error: 'All fields (name, email, subject, message) are required.'
-      });
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return res.status(400).json({
-        success: false,
-        error: 'Please provide a valid email address.'
-      });
-    }
-
-    // Logging message server-side (can be connected to nodemailer or MongoDB)
-    console.log(`[Contact Form Received] From: ${name} (${email}) | Subject: ${subject}`);
-
-    return res.status(200).json({
-      success: true,
-      message: 'Message sent successfully! Dr. P. Chinnasamy will get back to you soon.'
+    const clientIp = extractClientIp(req.headers, req.socket?.remoteAddress || req.ip);
+    const result = await processContactSubmission({
+      body: req.body,
+      clientIp
     });
+
+    if (result.retryAfterSeconds) {
+      res.setHeader('Retry-After', String(result.retryAfterSeconds));
+    }
+
+    return res.status(result.statusCode).json(result.body);
   } catch (err) {
     return res.status(500).json({
       success: false,
@@ -302,20 +291,33 @@ app.post('/api/citations/sync', async (_req: Request, res: Response) => {
 });
 
 // Temporary Authenticated Cloudinary Migration Endpoint
-// Requires x-migration-token header or ?token= query parameter matching process.env.MIGRATION_TOKEN
+// Strictly POST-only; accepts authentication exclusively through the x-migration-token header
 const handleCloudinaryMigration = async (req: Request, res: Response) => {
   const configuredToken = (process.env.MIGRATION_TOKEN || '').trim();
-  const providedToken = (
-    (req.headers['x-migration-token'] as string) ||
-    (req.query.token as string) ||
-    (req.body && req.body.token) ||
-    ''
-  ).trim();
+  const rawHeader = req.headers['x-migration-token'];
+  const providedToken = (typeof rawHeader === 'string' ? rawHeader : '').trim();
 
-  if (!configuredToken || providedToken !== configuredToken) {
+  // Authentication check happens before any file access or upload operation
+  if (!configuredToken) {
+    return res.status(503).json({
+      success: false,
+      error: 'Migration service unavailable: MIGRATION_TOKEN is not configured in backend environment.'
+    });
+  }
+
+  // Constant-time comparison with length check to prevent timing attacks
+  const configuredBuf = Buffer.from(configuredToken, 'utf-8');
+  const providedBuf = Buffer.from(providedToken, 'utf-8');
+
+  const isAuthorized =
+    configuredBuf.length > 0 &&
+    configuredBuf.length === providedBuf.length &&
+    crypto.timingSafeEqual(configuredBuf, providedBuf);
+
+  if (!isAuthorized) {
     return res.status(401).json({
       success: false,
-      error: 'Unauthorized: Invalid or missing migration token. Configure MIGRATION_TOKEN in Render environment.'
+      error: 'Unauthorized: Invalid or missing x-migration-token header.'
     });
   }
 
@@ -323,15 +325,24 @@ const handleCloudinaryMigration = async (req: Request, res: Response) => {
     const summary = await runCloudinaryMigration();
     return res.status(summary.success ? 200 : 207).json(summary);
   } catch (err: any) {
-    return res.status(500).json({
+    const statusCode = err?.statusCode || 500;
+    return res.status(statusCode).json({
       success: false,
-      error: err?.message || 'Cloudinary migration failed.'
+      error: sanitizeErrorMessage(err?.message || 'Cloudinary migration failed.')
     });
   }
 };
 
 app.post('/api/admin/migrate-cloudinary', handleCloudinaryMigration);
-app.get('/api/admin/migrate-cloudinary', handleCloudinaryMigration);
+
+// Explicitly reject any GET or non-POST requests to ensure GET cannot trigger migration
+app.all('/api/admin/migrate-cloudinary', (req: Request, res: Response) => {
+  res.setHeader('Allow', 'POST');
+  return res.status(405).json({
+    success: false,
+    error: `Method Not Allowed. Migration endpoint only accepts POST requests with the x-migration-token header. Received: ${req.method}.`
+  });
+});
 
 // Global error handler (avoids exposing internal details in production)
 app.use((err: Error, _req: Request, res: Response, _next: express.NextFunction) => {
