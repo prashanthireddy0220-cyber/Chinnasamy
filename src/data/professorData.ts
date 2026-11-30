@@ -2306,7 +2306,7 @@ export const professorData: ProfessorProfile = {
       year: "2022",
       badge: "National Evaluator",
       description: "Evaluated high-impact technology solutions and national prototypes presented by engineering teams across India.",
-      image: "/assets/smart_india_hackathon_sih_photo.jpg"
+      image: "/assets/toycathon_2021_judge_certificate.jpg"
     }
   ],
 
