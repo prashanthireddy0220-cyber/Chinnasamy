@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LoadingScreen } from './components/LoadingScreen';
 import { WelcomeScreen } from './components/WelcomeScreen';
-import { ConnectExperience } from './components/ConnectExperience';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -22,7 +21,7 @@ import { CVModal } from './components/CVModal';
 import { ResearchAI } from './components/ResearchAI';
 import { ThemeBackground } from './components/ThemeBackground';
 
-type AppStage = 'loading' | 'welcome' | 'connect' | 'portfolio';
+type AppStage = 'loading' | 'welcome' | 'portfolio';
 
 export function App() {
   const [stage, setStage] = useState<AppStage>('loading');
@@ -45,15 +44,7 @@ export function App() {
         {stage === 'welcome' && (
           <WelcomeScreen
             key="welcome"
-            onComplete={() => setStage('connect')}
-          />
-        )}
-
-        {/* Stage 3: Signature CONNECT Experience */}
-        {stage === 'connect' && (
-          <ConnectExperience
-            key="connect"
-            onConnected={() => setStage('portfolio')}
+            onComplete={() => setStage('portfolio')}
           />
         )}
       </AnimatePresence>
