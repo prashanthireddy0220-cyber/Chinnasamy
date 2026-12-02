@@ -90,7 +90,7 @@ export const ProfessionalMembership: React.FC = () => {
         </div>
 
         {/* Memberships Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {professorData.professionalMemberships.map((membership, idx) => {
             const styles = getGradientStyle(membership.abbreviation);
             const iconComp = getMembershipIcon(membership.abbreviation);

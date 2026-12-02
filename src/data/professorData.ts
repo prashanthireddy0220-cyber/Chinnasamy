@@ -2459,6 +2459,17 @@ export const professorData: ProfessorProfile = {
       badge: "CSI Life Member",
       logo: "/assets/csi_logo.jpg",
       cardImage: "/assets/csi_membership_card.png"
+    },
+    {
+      id: "mem-3",
+      title: "ACM Membership",
+      society: "Association for Computing Machinery (ACM)",
+      abbreviation: "ACM",
+      role: "Professional Member",
+      description: "Official Professional Member of the Association for Computing Machinery (ACM) since April 2025 (certified by ACM President Elisa Bertino), advancing computing as a science and profession.",
+      badge: "ACM Member",
+      logo: "/assets/acm_logo.png",
+      cardImage: "/assets/acm_membership_certificate.png"
     }
   ]
 };
